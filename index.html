@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台股盤後籌碼戰情室｜2026/12/22 分享版</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --surface: #1e293b;
+      --border: #263248;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --up: #ef4444;
+      --up-bg: rgba(239, 68, 68, 0.14);
+      --dn: #10b981;
+      --dn-bg: rgba(16, 185, 129, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+    }
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --up: #dc2626;
+      --up-bg: rgba(220, 38, 38, 0.10);
+      --dn: #059669;
+      --dn-bg: rgba(5, 150, 105, 0.10);
+      --warn: #d97706;
+      --warn-bg: rgba(217, 119, 6, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .subcard { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .gap-sm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .grid-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .grid-main { display: grid; grid-template-columns: 1.7fr 1fr; gap: 14px; }
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 4px 0; font-size: 15px; font-weight: 700; }
+    p { margin: 0; }
+    .muted { color: var(--muted); }
+    .xs { font-size: 12px; }
+    .num { font-variant-numeric: tabular-nums; }
+    .up { color: var(--up); }
+    .dn { color: var(--dn); }
+    .warn { color: var(--warn); }
+    .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+    .badge-up { background: var(--up-bg); color: var(--up); }
+    .badge-dn { background: var(--dn-bg); color: var(--dn); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-neu { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn {
+      font-family: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); cursor: pointer; transition: 0.15s; white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn.active, .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .kpi-val { font-size: 20px; font-weight: 800; margin: 4px 0 2px; }
+    .bar-track { width: 100%; height: 8px; border-radius: 999px; background: var(--bg); overflow: hidden; display: flex; }
+    .bar-lg { height: 18px; border: 1px solid var(--border); }
+    .hidden { display: none !important; }
+    select, input[type="range"] { font-family: inherit; }
+    select {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+    .ladder { height: 10px; border-radius: 999px; overflow: hidden; display: flex; background: var(--bg); border: 1px solid var(--border); }
+    footer { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 4px 0 20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <header class="card" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="row">
+        <div>
+          <div class="gap-sm">
+            <h1>台股盤後籌碼戰情室</h1>
+            <span class="badge badge-neu">2026/12/22 收盤</span>
+            <span class="badge badge-warn">失守月線 · 回測五日線</span>
+          </div>
+          <p class="xs muted" style="margin-top:4px;">完全獨立單檔分享版｜大盤 K 線、三大法人、外資期貨、6 檔選股進出計畫與本金風控試算</p>
+        </div>
+        <div class="gap-sm">
+          <button id="themeBtn" class="btn">切換淺色主題</button>
+          <button id="copyBtn" class="btn btn-primary">複製盤後摘要</button>
+        </div>
+      </div>
+
+      <div class="subcard xs" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span class="badge badge-dn">12/22 盤後重點</span>
+        <span>受美國眾議院 331:0 通過 AI 晶片出口管制法案衝擊，台股重挫 <strong>853.20 點</strong>失守 39,000 與月線（39,033）；外資賣超現貨 158 億但趁跌回補期貨空單 2,322 口，PQC 網通資安族群逆勢連漲停！</span>
+      </div>
+
+      <nav class="tabs">
+        <button data-tab="overview" class="btn active">大盤走勢與 AI 總結</button>
+        <button data-tab="plan" class="btn">6 檔選股追蹤與進出計畫</button>
+        <button data-tab="futures" class="btn">法人與期貨多空對決</button>
+        <button data-tab="sim" class="btn">台積電點位模擬器</button>
+      </nav>
+    </header>
+
+    <!-- 6 KPI Cards -->
+    <section class="grid-kpi">
+      <div class="card">
+        <div class="row xs muted"><span>加權指數 TAIEX</span><span class="dn" style="font-weight:700;">-2.16%</span></div>
+        <div class="kpi-val dn num">38,667.49</div>
+        <div class="xs muted num"><span class="dn">-853.20</span> · 量 7,072 億</div>
+      </div>
+      <div class="card">
+        <div class="row xs muted"><span>三大法人現貨</span><span class="dn" style="font-weight:700;">轉賣超</span></div>
+        <div class="kpi-val dn num">-191.27 億</div>
+        <div class="xs muted num">外 -158 · 投 -33 · 自 +0.1</div>
+      </div>
+      <div class="card">
+        <div class="row xs muted"><span>外資台指期淨口數</span><span class="up" style="font-weight:700;">趁跌回補</span></div>
+        <div class="kpi-val dn num">-105,166 口</div>
+        <div class="xs muted num">單日 <span class="up">減空 2,322 口</span></div>
+      </div>
+      <div class="card">
+        <div class="row xs muted"><span>散戶小台多空比</span><span class="warn" style="font-weight:700;">逢低搶多</span></div>
+        <div class="kpi-val warn num">+24.57%</div>
+        <div class="xs muted">大跌日散戶偏多承接</div>
+      </div>
+      <div class="card">
+        <div class="row xs muted"><span>台積電 (2330)</span><span class="dn" style="font-weight:700;">-2.28%</span></div>
+        <div class="kpi-val dn num">2,145 元</div>
+        <div class="xs muted num">單日跌 50 元（前日 2,195）</div>
+      </div>
+      <div class="card">
+        <div class="row xs muted"><span>AI 多空溫度計</span><span class="warn" style="font-weight:700;">震盪防守</span></div>
+        <div class="kpi-val warn num">52 <span class="xs muted">/ 100</span></div>
+        <div class="bar-track" style="margin-top:6px;"><div style="width:52%;background:linear-gradient(90deg,#10b981,#f59e0b,#ef4444);"></div></div>
+      </div>
+    </section>
+
+    <!-- TAB 1: OVERVIEW -->
+    <main id="tab-overview" class="tab-panel" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="grid-main">
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="row">
+            <div>
+              <h2>加權指數近 6 日 K 線與均線位階（12/15–12/22）</h2>
+              <p class="xs muted">短線區間：下看五日線 38,352、上看月線 39,033 與 40,000 關卡</p>
+            </div>
+            <div id="hoverBox" class="subcard xs num muted" style="padding:4px 10px;">滑鼠移至 K 棒看明細</div>
+          </div>
+          <canvas id="klineCanvas" height="250" style="width:100%;display:block;"></canvas>
+          <div class="grid-4 xs">
+            <div class="subcard"><div class="muted">前波壓力缺口</div><strong class="num">40,456 ~ 40,937</strong></div>
+            <div class="subcard"><div class="muted">月線反壓</div><strong class="num warn">39,033 點</strong></div>
+            <div class="subcard"><div class="muted">五日線支撐</div><strong class="num up">38,352 點</strong></div>
+            <div class="subcard"><div class="muted">波段鐵板</div><strong class="num dn">34,847 點</strong></div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;justify-content:space-between;">
+          <div>
+            <h2>AI 盤後核心總結（12/22）</h2>
+            <p class="xs muted">籌碼訊號驗證與明日關鍵觀察</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;" class="xs">
+            <div class="subcard">
+              <strong class="warn">1. 籌碼背離如期引爆洗盤</strong>
+              <p class="muted" style="margin-top:3px;">12/21 外資現貨買 472 億卻把空單推上 10.75 萬口，今日受美 AI 晶片出口管制法案衝擊重挫 853 點，正好印證「40K 關前不追高」的紀律。</p>
+            </div>
+            <div class="subcard">
+              <strong class="up">2. 外資趁跌回補空單、資金轉向防禦</strong>
+              <p class="muted" style="margin-top:3px;">今日外資雖賣現貨 158 億，但期貨空單反手回補 2,322 口，並大買華南金、中信金、00981A；投信則逢低大買台塑化、大聯大、廣達、緯穎。</p>
+            </div>
+            <div class="subcard">
+              <strong class="dn">3. 明晚（12/23）美 PCE 與 GDP 決勝</strong>
+              <p class="muted" style="margin-top:3px;">週五台美股聖誕休市，明日觀望氣氛濃，以「五日線 38,352 有守」為底線，採分批低接、不開槓桿策略。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: TRADE PLAN -->
+    <main id="tab-plan" class="tab-panel hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="row">
+          <div>
+            <h2>12/22 篩選 6 檔進出場計畫與資金風控試算</h2>
+            <p class="xs muted">點選個股切換詳細劇本，調整總資金即可自動算出每檔建議買進股數</p>
+          </div>
+          <div class="gap-sm xs">
+            <label class="muted">總資金
+              <select id="capSel">
+                <option value="300000">30 萬</option>
+                <option value="500000" selected>50 萬</option>
+                <option value="1000000">100 萬</option>
+                <option value="3000000">300 萬</option>
+              </select>
+            </label>
+            <label class="muted">單筆風控
+              <select id="riskSel">
+                <option value="0.01">1%</option>
+                <option value="0.015" selected>1.5%</option>
+                <option value="0.02">2%</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="stockBtns" class="tabs"></div>
+
+        <div class="subcard" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="row">
+            <div class="gap-sm">
+              <strong id="pTitle" style="font-size:16px;"></strong>
+              <span id="pStrat" class="badge badge-neu"></span>
+              <span id="pStat" class="badge"></span>
+            </div>
+            <div class="xs num muted">12/22 收盤 <strong id="pClose" style="font-size:15px;color:var(--text);"></strong></div>
+          </div>
+
+          <div>
+            <div class="row xs num" style="margin-bottom:4px;">
+              <span class="dn">停損 <strong id="lStop"></strong></span>
+              <span>進場區 <strong id="lEntry"></strong></span>
+              <span class="up">停利1 <strong id="lTp1"></strong></span>
+              <span class="up">停利2 <strong id="lTp2"></strong></span>
+            </div>
+            <div class="ladder">
+              <div id="sRisk" style="background:var(--dn);opacity:.8;"></div>
+              <div id="sEntry" style="background:var(--warn);"></div>
+              <div id="sTp1" style="background:var(--up);opacity:.7;"></div>
+              <div id="sTp2" style="background:var(--up);"></div>
+            </div>
+          </div>
+
+          <div class="grid-4 xs num">
+            <div class="card" style="padding:10px;"><div class="muted">規劃進場區</div><strong id="mEntry" style="font-size:14px;"></strong><div id="mMid" class="muted"></div></div>
+            <div class="card" style="padding:10px;"><div class="muted">停損防守價</div><strong id="mStop" class="dn" style="font-size:14px;"></strong><div id="mStopPct" class="dn"></div></div>
+            <div class="card" style="padding:10px;"><div class="muted">分批停利 / 風報比</div><strong id="mTp" class="up" style="font-size:14px;"></strong><div id="mRR" class="muted"></div></div>
+            <div class="card" style="padding:10px;border-color:var(--primary);"><div class="muted">風控建議部位</div><strong id="mSize" style="font-size:14px;"></strong><div id="mLoss" class="muted"></div></div>
+          </div>
+
+          <div class="xs" style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:4px;">
+            <div><strong>籌碼依據：</strong><span id="pChip" class="muted"></span></div>
+            <div><strong>執行劇本：</strong><span id="pScript" class="muted"></span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 3: FUTURES & CHIPS -->
+    <main id="tab-futures" class="tab-panel hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="grid-2">
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <h2>12/22 三大法人買賣超拆解（上市）</h2>
+          <div class="subcard xs num" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="row"><span>外資及陸資</span><strong class="dn">-158.10 億（終止連 2 買）</strong></div>
+            <div class="row"><span>投信（內資主力）</span><strong class="dn">-33.27 億</strong></div>
+            <div class="row"><span>自營商合計</span><strong class="up">+0.11 億（自行 +3.91 / 避險 -3.80）</strong></div>
+            <div class="row" style="border-top:1px solid var(--border);padding-top:6px;"><strong>三大法人合計</strong><strong class="dn">-191.27 億</strong></div>
+          </div>
+          <div class="subcard xs">
+            <strong>12/22 外資買超前 5 大：</strong>
+            <p class="muted" style="margin-top:3px;">華南金 (+11.5萬張)、中信金 (+9.9萬張)、兆豐金 (+8.3萬張)、主動統一 00981A (+2.6萬張)、長榮航 (+2.3萬張)。</p>
+            <strong style="display:block;margin-top:6px;">12/22 投信買超前 4 大：</strong>
+            <p class="muted" style="margin-top:3px;">台塑化 (+2.6萬張)、大聯大 (+1.59萬張)、廣達 (+1.54萬張)、神達 (+1.48萬張)。</p>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <h2>外資期貨空單 vs 散戶小台多空比</h2>
+          <div class="subcard xs" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="row num"><span class="dn">外資淨空單：-105,166 口</span><span class="up">單日回補 +2,322 口</span></div>
+            <div class="bar-track bar-lg">
+              <div style="width:74%;background:var(--dn);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;">外資期貨仍偏空避險</div>
+              <div style="width:26%;background:var(--warn);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;">散戶搶多</div>
+            </div>
+            <div class="grid-2 xs num" style="margin-top:4px;">
+              <div class="card" style="padding:8px;"><div class="muted">外資未平倉多空比</div><strong>3.53%</strong></div>
+              <div class="card" style="padding:8px;"><div class="muted">散戶小台多空比</div><strong class="warn">+24.57%</strong></div>
+            </div>
+            <p class="muted">當散戶小台多空比飆升至 +20% 以上時，代表散戶在急跌中積極抄底，短線容易再測一次支撐洗掉浮額後才較好拉抬。</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 4: SIMULATOR -->
+    <main id="tab-sim" class="tab-panel hidden">
+      <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <h2>明日加權指數點位情境模擬器（以 12/22 收 38,667.49 為基準）</h2>
+          <p class="xs muted">台積電每漲跌 1 元約影響加權指數 ~8.5 點，拖動滑桿即時測試站回月線（39,033）或跌破五日線（38,352）條件</p>
+        </div>
+        <div class="grid-2">
+          <div class="subcard xs" style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <div class="row" style="margin-bottom:4px;"><span>台積電 (2330) 漲跌（基準 2,145 元）</span><strong id="simTsmcLbl" class="num">0 元</strong></div>
+              <input id="simTsmc" type="range" min="-80" max="80" step="5" value="0" />
+            </div>
+            <div>
+              <div class="row" style="margin-bottom:4px;"><span>其他權值與中小型股貢獻</span><strong id="simOthLbl" class="num">0 點</strong></div>
+              <input id="simOth" type="range" min="-400" max="400" step="20" value="0" />
+            </div>
+          </div>
+          <div class="subcard" style="display:flex;flex-direction:column;justify-content:center;gap:6px;">
+            <div class="row"><span class="xs muted">模擬加權指數</span><strong id="simIdx" class="num" style="font-size:24px;">38,667.49</strong></div>
+            <div class="row xs"><span id="simDiff" class="num muted">變動 0 點 (0.00%)</span><span id="simBadge" class="badge badge-warn">五日線～月線區間</span></div>
+            <p id="simMsg" class="xs muted" style="border-top:1px solid var(--border);padding-top:6px;">拖動左側滑桿模擬明日收盤位階變化。</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span>資料基準：TWSE / TAIFEX 公開盤後統計（截至 2026/12/22 收盤）</span>
+      <span>本工具僅供資訊整理與策略教學參考，不構成任何投資建議。</span>
+    </footer>
+  </div>
+
+  <script>
+    const klines = [
+      { d: '12/15', o: 36980, h: 37050, l: 36010, c: 36102.06, chg: -926.11, pct: -2.50, v: 6820 },
+      { d: '12/16', o: 35600, h: 36920, l: 34847.88, c: 36866.52, chg: 764.46, pct: 2.12, v: 7150 },
+      { d: '12/17', o: 37487.85, h: 38411.45, l: 37487.85, c: 38267.23, chg: 1400.71, pct: 3.80, v: 6980 },
+      { d: '12/18', o: 39030.44, h: 39409.04, l: 38131.29, c: 38437.38, chg: 170.15, pct: 0.44, v: 7920 },
+      { d: '12/21', o: 38879.71, h: 39621.20, l: 38759.42, c: 39520.69, chg: 1083.31, pct: 2.82, v: 7259 },
+      { d: '12/22', o: 39224.14, h: 39250.00, l: 38549.58, c: 38667.49, chg: -853.20, pct: -2.16, v: 7072 }
+    ];
+
+    const plans = [
+      { code:'3704', name:'合勤控', strat:'短線動能', stat:'等待拉回', statCls:'badge-warn', close:55.8, eL:51.5, eH:53.5, stop:49.5, tp1:60.5, tp2:65.0,
+        chip:'12/22 三大法人買超第1 (+12,084張)，外資大買 1.2萬張，PQC 網通連 2 日漲停創 3 年新高。',
+        script:'連 2 根漲停乖離大，開高絕不硬追；等回測 51.5~53.5 元縮量有守再分批切入，收盤破 49.5 元嚴格停損。' },
+      { code:'5388', name:'中磊', strat:'短線動能', stat:'等待拉回', statCls:'badge-warn', close:93.2, eL:86.0, eH:89.5, stop:82.5, tp1:100.0, tp2:108.0,
+        chip:'12/22 跳空漲停逾萬張排隊，三大法人買超第4，連 5 漲近 3 成。',
+        script:'只做回測 86~89.5 元不破的順勢單；百元整數關先獲利了結一半，剩餘部位以 5 日線移動停利。' },
+      { code:'2382', name:'廣達', strat:'波段籌碼', stat:'進入觀察區', statCls:'badge-up', close:286.5, eL:278.0, eH:286.5, stop:268.0, tp1:310.0, tp2:330.0,
+        chip:'12/22 大跌日投信逆勢大買 +15,484張 (第3)，11月營收年增 99%。',
+        script:'286 元以下先建 1/3 基本倉，若再回測 278 元補第 2 批；收盤破 268 元停損，波段看 310~330 元。' },
+      { code:'3702', name:'大聯大', strat:'波段籌碼', stat:'進入觀察區', statCls:'badge-up', close:85.7, eL:83.5, eH:86.0, stop:80.5, tp1:92.5, tp2:98.0,
+        chip:'12/22 投信買超第2 (+15,943張)，防禦型高殖利率電子通路。',
+        script:'波動相對溫和，83.5~86 元區間分批承接，破 80.5 元停損，92.5 元以上分批落袋。' },
+      { code:'6505', name:'台塑化', strat:'波段籌碼', stat:'進入觀察區', statCls:'badge-up', close:73.7, eL:71.5, eH:74.0, stop:68.5, tp1:80.0, tp2:85.0,
+        chip:'12/22 投信買超冠軍 (+26,301張)，大盤重挫下逆勢抗跌。',
+        script:'觀察投信是否連買 3 日以上，71.5~74 元低接、破 68.5 元停損，80 元附近遇壓可先減碼。' },
+      { code:'2330', name:'台積電', strat:'權值穩健', stat:'等待拉回', statCls:'badge-neu', close:2145, eL:2050, eH:2130, stop:1980, tp1:2280, tp2:2400,
+        chip:'12/22 受美晶片管制法案影響回跌 50 元收 2,145 元，11月營收年增 63.5%。',
+        script:'等 12/23 PCE 數據前後於 2,050~2,130 元分 3 批低接（零股亦可），2,000 元下方為波段防守參考。' }
+    ];
+
+    // Tabs
+    document.querySelectorAll('[data-tab]').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('[data-tab]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + b.dataset.tab).classList.remove('hidden');
+        if (b.dataset.tab === 'overview') drawKline();
+      });
+    });
+
+    // Theme switch
+    document.getElementById('themeBtn').addEventListener('click', (e) => {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      e.target.textContent = next === 'dark' ? '切換淺色主題' : '切換深色主題';
+      drawKline();
+    });
+
+    // Copy summary
+    document.getElementById('copyBtn').addEventListener('click', (e) => {
+      const txt = [
+        '【台股盤後籌碼戰情摘要｜2026/12/22】',
+        '• 加權指數：38,667.49（-853.20 / -2.16%），量 7,072 億，失守月線(39,033)',
+        '• 三大法人：-191.27 億（外資 -158.10 / 投信 -33.27 / 自營 +0.11）',
+        '• 外資台指期：淨空單 -105,166 口（趁跌回補 2,322 口）；散戶小台多空比 +24.57%',
+        '• 焦點觀察：短線動能(3704合勤控、5388中磊等拉回)、波段籌碼(2382廣達、3702大聯大、6505台塑化進觀察區)'
+      ].join('\n');
+      navigator.clipboard?.writeText(txt).then(() => {
+        e.target.textContent = '已複製摘要 ✓';
+        setTimeout(() => e.target.textContent = '複製盤後摘要', 1800);
+      });
+    });
+
+    // Trade Plan Renderer
+    let pIdx = 0;
+    function renderPlanBtns() {
+      const box = document.getElementById('stockBtns');
+      box.innerHTML = plans.map((p, i) => `<button data-i="${i}" class="btn ${i === pIdx ? 'active' : ''}">${p.code} ${p.name}</button>`).join('');
+      box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { pIdx = +b.dataset.i; renderPlanBtns(); renderPlan(); }));
+    }
+    function renderPlan() {
+      const p = plans[pIdx];
+      const cap = +document.getElementById('capSel').value;
+      const risk = +document.getElementById('riskSel').value;
+      const mid = (p.eL + p.eH) / 2;
+      const rps = Math.max(0.5, mid - p.stop);
+      const shares = Math.max(10, Math.floor(Math.min((cap * risk) / rps, (cap * 0.3) / mid) / 10) * 10);
+      document.getElementById('pTitle').textContent = `${p.code} ${p.name}`;
+      document.getElementById('pStrat').textContent = p.strat;
+      const st = document.getElementById('pStat');
+      st.textContent = p.stat; st.className = 'badge ' + p.statCls;
+      document.getElementById('pClose').textContent = `${p.close.toLocaleString()} 元`;
+      document.getElementById('lStop').textContent = p.stop;
+      document.getElementById('lEntry').textContent = `${p.eL}~${p.eH}`;
+      document.getElementById('lTp1').textContent = p.tp1;
+      document.getElementById('lTp2').textContent = p.tp2;
+      const span = p.tp2 - p.stop;
+      document.getElementById('sRisk').style.width = ((p.eL - p.stop) / span * 100) + '%';
+      document.getElementById('sEntry').style.width = ((p.eH - p.eL) / span * 100) + '%';
+      document.getElementById('sTp1').style.width = ((p.tp1 - p.eH) / span * 100) + '%';
+      document.getElementById('sTp2').style.width = ((p.tp2 - p.tp1) / span * 100) + '%';
+      document.getElementById('mEntry').textContent = `${p.eL} ~ ${p.eH}`;
+      document.getElementById('mMid').textContent = `均價約 ${mid.toFixed(1)} 元`;
+      document.getElementById('mStop').textContent = `${p.stop} 元`;
+      document.getElementById('mStopPct').textContent = `約 ${(((p.stop - mid) / mid) * 100).toFixed(1)}%`;
+      document.getElementById('mTp').textContent = `${p.tp1} / ${p.tp2}`;
+      document.getElementById('mRR').textContent = `風報比 1:${((p.tp1 - mid) / rps).toFixed(1)} ~ 1:${((p.tp2 - mid) / rps).toFixed(1)}`;
+      document.getElementById('mSize').textContent = shares >= 1000 ? `${(shares/1000).toFixed(1)} 張 (${shares.toLocaleString()}股)` : `${shares.toLocaleString()} 股`;
+      document.getElementById('mLoss').textContent = `投入 ~${(shares*mid/10000).toFixed(1)}萬 · 停損 ~${Math.round(shares*rps).toLocaleString()}元`;
+      document.getElementById('pChip').textContent = p.chip;
+      document.getElementById('pScript').textContent = p.script;
+    }
+    document.getElementById('capSel').addEventListener('change', renderPlan);
+    document.getElementById('riskSel').addEventListener('change', renderPlan);
+    renderPlanBtns(); renderPlan();
+
+    // Simulator
+    function updSim() {
+      const t = +document.getElementById('simTsmc').value;
+      const o = +document.getElementById('simOth').value;
+      const pts = Math.round(t * 8.5) + o;
+      const idx = 38667.49 + pts;
+      document.getElementById('simTsmcLbl').textContent = `${t >= 0 ? '+' : ''}${t} 元 (約 ${t >= 0 ? '+' : ''}${Math.round(t*8.5)} 點)`;
+      document.getElementById('simOthLbl').textContent = `${o >= 0 ? '+' : ''}${o} 點`;
+      const el = document.getElementById('simIdx');
+      el.textContent = idx.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      el.className = 'num ' + (pts > 0 ? 'up' : pts < 0 ? 'dn' : '');
+      document.getElementById('simDiff').textContent = `變動 ${pts >= 0 ? '+' : ''}${pts} 點 (${(pts/38667.49*100).toFixed(2)}%)`;
+      const b = document.getElementById('simBadge'), m = document.getElementById('simMsg');
+      if (idx >= 39033) { b.textContent = '重新站回月線！'; b.className = 'badge badge-up'; m.textContent = '收復月線（39,033），短線化解轉弱危機，觀察量能能否放大挑戰 40,000。'; }
+      else if (idx >= 38352) { b.textContent = '五日線～月線區間'; b.className = 'badge badge-warn'; m.textContent = '守在五日線（38,352）之上震盪消化晶片法案雜音，靜待明晚美國 PCE。'; }
+      else { b.textContent = '跌破五日線轉弱'; b.className = 'badge badge-dn'; m.textContent = '失守五日線支撐，短線須控制持股水位，嚴守個股停損紀律。'; }
+    }
+    document.getElementById('simTsmc').addEventListener('input', updSim);
+    document.getElementById('simOth').addEventListener('input', updSim);
+    updSim();
+
+    // K-Line Canvas
+    const cv = document.getElementById('klineCanvas'), ctx = cv.getContext('2d');
+    let hIdx = -1;
+    function drawKline() {
+      const rect = cv.getBoundingClientRect();
+      if (!rect.width) return;
+      const dpr = window.devicePixelRatio || 1, w = rect.width, h = 250;
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const cs = getComputedStyle(document.documentElement);
+      const text = cs.getPropertyValue('--text').trim();
+      const muted = cs.getPropertyValue('--muted').trim();
+      const border = cs.getPropertyValue('--border').trim();
+      const up = cs.getPropertyValue('--up').trim();
+      const dn = cs.getPropertyValue('--dn').trim();
+      const warn = cs.getPropertyValue('--warn').trim();
+
+      ctx.clearRect(0, 0, w, h);
+      const pL = 54, pR = 14, pT = 16, pB = 26, pH = 152, vTop = pT + pH + 12, vH = h - vTop - pB;
+      const minP = 34500, maxP = 40100;
+      const yOf = v => pT + ((maxP - v) / (maxP - minP)) * pH;
+
+      ctx.font = '11px monospace'; ctx.textAlign = 'right';
+      [35000, 36800, 38352, 39033, 40000].forEach(lv => {
+        const y = yOf(lv);
+        ctx.beginPath();
+        ctx.strokeStyle = lv === 39033 ? warn : (lv === 38352 ? '#3b82f6' : border);
+        ctx.setLineDash(lv === 39033 || lv === 38352 ? [4, 4] : []);
+        ctx.moveTo(pL, y); ctx.lineTo(w - pR, y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = lv === 39033 ? warn : (lv === 38352 ? '#3b82f6' : muted);
+        ctx.fillText(lv === 39033 ? '月線' : (lv === 38352 ? '5日線' : lv.toLocaleString()), pL - 6, y + 4);
+      });
+
+      const step = (w - pL - pR) / klines.length, bw = Math.min(30, step * 0.44);
+      klines.forEach((k, i) => {
+        const cx = pL + step * (i + 0.5), isUp = k.c >= k.o, col = isUp ? up : dn;
+        if (i === hIdx) { ctx.fillStyle = 'rgba(148,163,184,0.14)'; ctx.fillRect(cx - step * 0.42, pT, step * 0.84, h - pT - pB); }
+        ctx.strokeStyle = col; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx, yOf(k.h)); ctx.lineTo(cx, yOf(k.l)); ctx.stroke();
+        const yO = yOf(k.o), yC = yOf(k.c);
+        ctx.fillStyle = col;
+        ctx.fillRect(cx - bw / 2, Math.min(yO, yC), bw, Math.max(4, Math.abs(yC - yO)));
+        const vh = (k.v / 8500) * vH;
+        ctx.globalAlpha = 0.45; ctx.fillRect(cx - bw / 2, vTop + vH - vh, bw, vh); ctx.globalAlpha = 1;
+        ctx.fillStyle = i === hIdx ? text : muted; ctx.textAlign = 'center';
+        ctx.fillText(k.d, cx, h - 6);
+      });
+    }
+    cv.addEventListener('mousemove', e => {
+      const r = cv.getBoundingClientRect(), idx = Math.floor(((e.clientX - r.left - 54) / (r.width - 68)) * klines.length);
+      if (idx >= 0 && idx < klines.length && idx !== hIdx) {
+        hIdx = idx; const k = klines[idx];
+        document.getElementById('hoverBox').innerHTML = `<strong>${k.d}</strong> 收 ${k.c.toLocaleString()} (${k.chg>=0?'+':''}${k.chg}, ${k.pct>=0?'+':''}${k.pct}%) · 量 ${k.v}億`;
+        drawKline();
+      }
+    });
+    cv.addEventListener('mouseleave', () => { hIdx = -1; document.getElementById('hoverBox').textContent = '滑鼠移至 K 棒看明細'; drawKline(); });
+    window.addEventListener('resize', drawKline);
+    setTimeout(drawKline, 40);
+  </script>
+</body>
+</html>
