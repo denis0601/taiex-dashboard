@@ -88,7 +88,7 @@
             <span class="badge badge-neu">2026/12/22 完整收盤</span>
             <span class="badge badge-warn">失守月線 · 回測五日線</span>
           </div>
-          <p class="xs muted" style="margin-top:4px;">完整六分頁旗艦版｜大盤 K 線、AI 六維健檢、法人資券、期貨對決、選股進出計畫、強勢族群美股與盤後檢查清單</p>
+          <p class="xs muted" style="margin-top:4px;">完整八分頁旗艦版｜大盤 K 線、AI 六維健檢、法人資券、期貨對決、選股進出計畫、強勢族群、盤中輪動與微台指模擬</p>
         </div>
         <div class="gap-sm">
           <button id="themeBtn" class="btn">切換淺色主題</button>
@@ -97,11 +97,11 @@
       </div>
 
       <div class="subcard xs" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-        <span class="badge badge-dn">12/22 盤後重點</span>
-        <span>受美國眾議院 331:0 通過 AI 晶片出口管制法案衝擊，台股重挫 <strong>853.20 點</strong>失守 39,000 與月線（39,033）；外資賣超現貨 158 億但趁跌回補期貨空單 2,322 口，PQC 網通資安族群逆勢連漲停！</span>
+        <span class="badge badge-dn">12/22 盤後 ＋ 12/23 盤中</span>
+        <span>12/22 失守月線收 38,667（融券暴增 +17,033 張）；12/23 午盤受美晶片管制與輝達降評衝擊探 37,332 後收斂至 37,600，生技／資安／PQC 網通逆勢強勢，台積電探 2,070 回升至 2,085。</span>
       </div>
 
-      <!-- ALL 6 TABS -->
+      <!-- ALL 8 TABS -->
       <nav class="tabs">
         <button data-tab="overview" class="btn active">1. 總覽與 AI 總結</button>
         <button data-tab="chips" class="btn">2. 法人與融資融券</button>
@@ -109,6 +109,8 @@
         <button data-tab="plan" class="btn">4. 選股進出計畫與測驗</button>
         <button data-tab="sectors" class="btn">5. 強勢族群與美股</button>
         <button data-tab="sim" class="btn">6. 點位模擬與盯盤清單</button>
+        <button data-tab="intraday" class="btn">7. 盤中族群輪動</button>
+        <button data-tab="tmf" class="btn">8. 微台指模擬操作</button>
       </nav>
     </header>
 
@@ -430,9 +432,142 @@
       </div>
     </main>
 
+    <!-- TAB 7: INTRADAY SECTOR ROTATION -->
+    <main id="tab-intraday" class="tab-panel hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="row">
+          <div>
+            <h2>盤中族群輪動與漲跌主因紀錄</h2>
+            <p class="xs muted">同步自 Google Sheets「盤中族群輪動」分頁（每日 09:45 早盤＋12:00 午盤自動更新）</p>
+          </div>
+          <span class="badge badge-up">最新：2026/12/23 12:00 午盤</span>
+        </div>
+
+        <!-- 12/23 12:00 Midday -->
+        <div class="subcard xs" style="display:flex;flex-direction:column;gap:8px;border-color:var(--primary);">
+          <div class="row">
+            <div class="gap-sm"><strong style="font-size:14px;">2026/12/23 · 12:00 午盤</strong><span class="badge badge-dn">探 37,332 收斂至 ~37,600</span></div>
+            <span class="muted">台積電探 2,070 回升至 2,085（-60）｜預估量 7,000～7,500 億換手</span>
+          </div>
+          <div class="grid-2">
+            <div class="card" style="padding:10px;display:flex;flex-direction:column;gap:4px;">
+              <strong class="up">🔴 3 大強勢族群與指標股</strong>
+              <div>1. <strong>生技醫療</strong>：藥華藥逆勢大漲 +8%、泰福-KY／浩鼎／北極星-KY 多檔漲停</div>
+              <div>2. <strong>資安系統整合</strong>：精誠金融／智聯服務／訊達漲停、中華資安衝 675 天價</div>
+              <div>3. <strong>PQC 網通＆油電</strong>：中磊／智易／安瑞-KY 盤中翻紅、台塑化抗跌 +2%</div>
+              <div class="muted" style="margin-top:4px;border-top:1px solid var(--border);padding-top:4px;"><strong>上漲主因：</strong>美科技禁令促使資金湧入非電避風港（生技 ADC 題材）；美官方推 PQC 後量子密碼規範引爆資安換機；投信年底換股與避險買盤進駐油電。</div>
+            </div>
+            <div class="card" style="padding:10px;display:flex;flex-direction:column;gap:4px;">
+              <strong class="dn">🟢 2 大弱勢族群</strong>
+              <div>1. <strong>高價千金股＆ASIC 矽智財</strong>：股王信驊、股后創意、世芯-KY 等 12 檔觸跌停</div>
+              <div>2. <strong>AI 伺服器與 PCB 載板</strong>：南電跌停、智邦／欣興／奇鋐重挫 7～10%</div>
+              <div class="muted" style="margin-top:4px;border-top:1px solid var(--border);padding-top:4px;"><strong>下跌主因：</strong>美參眾兩院通過最嚴晶片出口法案、輝達遭 S&amp;P 降評引爆費半破底，市場憂 AI 估值下修觸發高槓桿停損多殺多。</div>
+            </div>
+          </div>
+          <div class="muted"><strong>追蹤股午盤提醒：</strong>台積電探 2,070 已在 2,050～2,130 買區，午盤 2,085 收腳抗跌；中磊／合勤控受 PQC 題材支撐維持等待拉回；廣達／大聯大／台塑化防禦力顯著；尾盤留意跌停打開狀況與美期走勢。</div>
+        </div>
+
+        <!-- 12/23 09:40 Morning -->
+        <div class="subcard xs" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="row">
+            <div class="gap-sm"><strong style="font-size:14px;">2026/12/23 · 09:40 早盤</strong><span class="badge badge-warn">開 38,658 急殺探 38,205</span></div>
+            <span class="muted">OTC 小跌抗跌｜台積電 2,125（-20）</span>
+          </div>
+          <div class="grid-2">
+            <div><strong class="up">強勢：</strong>生技新藥（+3.86%）、系統整合資安（智聯服務漲停）、軍工無人機（國防部 322 億標案今日招標）＆記憶體。</div>
+            <div><strong class="dn">弱勢：</strong>AI 權值＆高價電子、PCB 材料設備（費半重挫 4.57%、輝達遭 S&amp;P 降評跌 4.6%）。</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 8: MICRO TAIEX FUTURES (TMF) PAPER TRADING -->
+    <main id="tab-tmf" class="tab-panel hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <!-- TMF KPIs -->
+      <div class="grid-4">
+        <div class="card">
+          <div class="xs muted">模擬專戶本金</div>
+          <div class="kpi-val num">200,000 元</div>
+          <div class="xs muted">每口預留 10～15 萬安全保證金</div>
+        </div>
+        <div class="card">
+          <div class="xs muted">單筆最大風險（2%）</div>
+          <div class="kpi-val warn num">4,000 元</div>
+          <div class="xs muted">單日達 3%（6,000 元）強制熔斷</div>
+        </div>
+        <div class="card">
+          <div class="xs muted">微台指規格 / 成本</div>
+          <div class="kpi-val num">10 元 / 點</div>
+          <div class="xs muted">原始保證金 35,050｜來回 ~50 元</div>
+        </div>
+        <div class="card">
+          <div class="xs muted">日夜雙軌績效（樣本累積中）</div>
+          <div class="kpi-val num">0 元 <span class="xs muted">(0/2 筆)</span></div>
+          <div class="xs muted">日盤 0 筆 · 夜盤 0 筆（先滿 6 筆評估）</div>
+        </div>
+      </div>
+
+      <!-- Active Paper Trading Orders -->
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="row">
+          <div>
+            <h2>微台指（TMF）模擬進出計畫表</h2>
+            <p class="xs muted">同步自 Google Sheets「微台指模擬操作」分頁（2026/12/23 正式開跑，日夜雙軌驗證）</p>
+          </div>
+          <span class="badge badge-warn">今晚 21:30 美 PCE 前後 15 分禁做</span>
+        </div>
+
+        <div class="grid-2 xs">
+          <div class="subcard" style="display:flex;flex-direction:column;gap:8px;border-color:var(--up);">
+            <div class="row">
+              <div class="gap-sm"><strong style="font-size:15px;">TMF-001</strong><span class="badge badge-up">做多 · 1 口</span><span class="badge badge-neu">🌙 夜盤 · B-急殺反彈</span></div>
+              <span class="badge badge-warn">掛單觀察</span>
+            </div>
+            <div class="grid-4 num">
+              <div class="card" style="padding:8px;"><div class="muted">進場價</div><strong>37,000</strong></div>
+              <div class="card" style="padding:8px;"><div class="muted">停損 SL</div><strong class="dn">36,750</strong></div>
+              <div class="card" style="padding:8px;"><div class="muted">停利 TP1</div><strong class="up">37,500</strong></div>
+              <div class="card" style="padding:8px;"><div class="muted">停利 TP2</div><strong class="up">37,900</strong></div>
+            </div>
+            <div class="muted"><strong>觸發條件：</strong>今晚 21:30 美 11 月 PCE 公布（前後 15 分禁做），待 22:45 美股穩定後若回測 36,850～37,050 且 15 分 K 收腳站穩＋費半／TSM ADR 止跌則觸發試多（風報比 1:2 ～ 1:3.6）。</div>
+          </div>
+
+          <div class="subcard" style="display:flex;flex-direction:column;gap:8px;border-color:var(--dn);">
+            <div class="row">
+              <div class="gap-sm"><strong style="font-size:15px;">TMF-002</strong><span class="badge badge-dn">做空 · 1 口</span><span class="badge badge-neu">🌙 夜盤 · C-反彈轉弱</span></div>
+              <span class="badge badge-warn">掛單觀察</span>
+            </div>
+            <div class="grid-4 num">
+              <div class="card" style="padding:8px;"><div class="muted">進場價</div><strong>37,900</strong></div>
+              <div class="card" style="padding:8px;"><div class="muted">停損 SL</div><strong class="dn">38,150</strong></div>
+              <div class="card" style="padding:8px;"><div class="muted">停利 TP1</div><strong class="up">37,400</strong></div>
+              <div class="card" style="padding:8px;"><div class="muted">停利 TP2</div><strong class="up">37,000</strong></div>
+            </div>
+            <div class="muted"><strong>觸發條件：</strong>今晚 21:30 PCE 公布後若反彈至 37,850～38,050 壓力帶，且 22:45 後費半／NVDA 遇壓翻黑、微台 15 分 K 破夜盤均價線則觸發試空（風報比 1:2 ～ 1:3.6）。</div>
+          </div>
+        </div>
+
+        <!-- Strategy Modules & Red Lines -->
+        <div class="grid-2 xs">
+          <div class="subcard" style="display:flex;flex-direction:column;gap:4px;">
+            <strong>三大策略模組速查</strong>
+            <div class="muted">• <strong>A-順勢突破（僅日盤）</strong>：08:45～09:15 帶量突破高低點，SL 200～250 點 / TP +300、+600。</div>
+            <div class="muted">• <strong>B-急殺反彈（日/夜皆可）</strong>：連殺逾 2,000 點觸支撐＋15 分 K 收腳，SL 250 / TP +500、+900。</div>
+            <div class="muted">• <strong>C-反彈轉弱（日/夜皆可）</strong>：外資空單 >10 萬口遇壓破均價線，SL 250 / TP +500、+900。</div>
+          </div>
+          <div class="subcard" style="display:flex;flex-direction:column;gap:4px;border-color:var(--warn);">
+            <strong class="warn">夜盤紅線與智慧單鐵律</strong>
+            <div class="muted">• 15:00～22:30 歐盤垃圾時間不做主動單；21:30 數據前後 15 分禁做。</div>
+            <div class="muted">• 僅 22:45～00:30 觸發 B/C 單，強制掛 <strong>OCO 智慧單</strong>（停損停利同時掛死）。</div>
+            <div class="muted">• 連假前夜盤（如 12/24 晚）空手；日盤已達停損或 TP2 則夜盤休息。</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
     <footer>
-      <span>資料基準：TWSE / TAIFEX 公開盤後統計（截至 2026/12/22 收盤）</span>
-      <span>本工具僅供資訊整理與策略教學參考，不構成任何投資建議。</span>
+      <span>資料基準：TWSE / TAIFEX 公開統計與 Google Sheets 同步（截至 2026/12/23 午盤）</span>
+      <span>本工具僅供資訊整理與模擬教學參考，不構成任何投資建議。</span>
     </footer>
   </div>
 
